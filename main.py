@@ -3,8 +3,10 @@ from flask import Flask, request, jsonify, render_template
 from actions.restartACT import restart_pc
 from actions.shutdownACT import shutdown_pc
 from actions.testIFActive import test
+from actions.wifiACT import start_stutter, stop_stutter
 import os
 from dotenv import load_dotenv
+
 
 # Load environment variables from .env file
 load_dotenv()
@@ -30,11 +32,11 @@ def test_online():
 #WI-FI Stutter
 @app.route('/wifiStutter', methods = ['GET'])
 def wifi_stutter():
-    return {"status": "WiFi Stutter command executed"}, 200
+    return start_stutter()
 #WI-FI Fix
 @app.route('/wifiStutterStop', methods = ['GET'])
 def wifi_stutter_stop():
-    return {"status": "WiFi Stutter Stop command executed"}, 200
+    return stop_stutter()
 
 
 if __name__ == '__main__':

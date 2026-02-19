@@ -35,9 +35,8 @@
             cursor: pointer;
         }
         button:active {
-            transform: scale(0.98); /* Small visual click effect */
+            transform: scale(0.98);
         }
-        /* Style for the new status message */
         #statusMessage {
             margin-top: 20px;
             font-weight: bold;
@@ -46,14 +45,13 @@
     </style>
 </head>
 <body>
-
     <div class="container">
         <h1>Добре дошли!</h1>
         <button onclick="sendAction('/shutdown')">Shutdown PC</button>
         <button onclick="sendAction('/restart')">Restart PC</button>
         <button onclick="sendAction('/testOnline')">Test Action</button>
         <button onclick="sendAction('/wifiStutter')">WiFi Stutter</button>
-        <button onclick="sendAction('/wifiFix')">WiFi Fix</button>
+        <button onclick="sendAction('/wifiStutterStop')">WiFi Fix</button>
 
         <p id="statusMessage"></p>
     </div>
@@ -71,16 +69,13 @@
         if(!response.ok) {
             throw new Error("Сървърът върна грешка (Server error)");
         }
-        // Read the response from Python as text
         return response.text();
     })
     .then(data => {
-        // Update the HTML with whatever Python returned
         statusText.style.color = "#28a745";
         statusText.innerText = "Отговор от сървъра: " + data;
     })
     .catch(error => {
-        // Show errors if the backend is down or crashes
         statusText.style.color = "red";
         statusText.innerText = "Грешка: " + error.message;
     });
