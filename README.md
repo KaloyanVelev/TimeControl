@@ -20,5 +20,3 @@ A lightweight, local web dashboard built with Python and Flask that allows you t
    ```bash
    git clone [https://github.com/YOUR_USERNAME/TimeControl.git](https://github.com/YOUR_USERNAME/TimeControl.git)
    cd TimeControl
-
-   
